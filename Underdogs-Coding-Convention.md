@@ -259,6 +259,11 @@ public ResponseEntity<RoomResponse> getFilterdRoom(
 ```
 ---
 
+### 10. DTO
+- client와 controller 사이의 데이터 전달을 위한 DTO는 ~request, ~response의 이름을 사용한다.
+
+---
+
 ### 10. 로깅
 - ??
 
