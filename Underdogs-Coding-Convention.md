@@ -18,8 +18,7 @@
 ```
 Branches
 - develop (기능 구현이 완료된 브랜치가 머지되는 브랜치)
-- feature/2-login_layout (로그인 레이아웃 작업 branch) 
-// '이슈라벨/이슈번호+이슈제목'
+- feature/2-login_layout (로그인 레이아웃 작업 branch) // '이슈라벨/이슈번호+이슈제목'
 ```
 
 0. 로컬 작업의 시작은 develop 브랜치에서 한다.
