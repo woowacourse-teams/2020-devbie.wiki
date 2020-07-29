@@ -154,13 +154,38 @@ public class UnderdogsCustomException() extends RuntimeException {
 
 ---
 ### 4. Lombok
-#### 4.1. 어노테이션은 중요도 순으로 작성한다.
+#### 4.1. 어노테이션은 중요도 순으로 작성한다. 중요도 순서는 다음과 같다.
+- spring annotaion
+- jpa annotation
+  - entity
+  - embeddable
+  - table
+  - 중요도 스스로 판단
+- lombok annotaion
+  - contstructor(no -> required -> all)
+  - builder
+  - getter
+  - setter
+  - toString
+  - EqualsAndHashCode
+- controller, service: RequiredArgsConstructor
+- request_dto 
+  - NoArgsConstructor(access = PROTECTED)
+  - AllArgsConstructor(access = PRIVATE)
+  - static factory method
+  - 매개변수가 2개 이상일 경우는 builder 사용
+- response_dto
+  - NoArgsConstructor(access = PROTECTED)
+  - AllArgsConstructor(access = PRIVATE)
+  - static factory method
+  - 매개변수가 2개 이상일 경우는 builder 사용
 
 ```java
 @Entity
 @NoArgsConstructor(access = ACCESSOR.PROTECTED)
-@Getter
 @Builder
+@Getter
+@ToString
 public class AbcEntity {
     ...
 }
@@ -258,13 +283,15 @@ public ResponseEntity<RoomResponse> getFilterdRoom(
 ```
 ---
 
-### 10. DTO
-- client와 controller 사이의 데이터 전달을 위한 DTO는 ~request, ~response의 이름을 사용한다.
-
----
-
 ### 10. 로깅
-- ??
+#### 10.1. 모든 컨트롤러와 서비스 메서드가 수행될 때 로깅한다.
+- 각각은 다음 내용을 포함한다.
+- controller : className, methodName, httpMethod parameters, logTime, requestUri
+- service : className, methodName, parameters, logTime
+``` log
+[INFO ] 2020-07-29 20:38:52.092 [http-nio-auto-1-exec-8] ServiceLoggingAspect - params : {method=saveWithoutOAuthId, service=UserService, params=[UserCreateRequest(email=atdd@atdd.com)], log_time=2020-07-29T20:38:52.092+0900}
+[INFO ] 2020-07-29 20:38:52.095 [http-nio-auto-1-exec-8] ControllerLoggingAspect - params : {controller=UserController, http_method=POST, method=saveUser, params={}, log_time=2020-07-29T20:38:52.095+0900, request_uri=/api/users}
+```
 
 ---
 ### 11. API 문서
